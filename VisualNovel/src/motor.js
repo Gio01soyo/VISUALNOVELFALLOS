@@ -557,25 +557,28 @@ renderizar() {
     this.renderizarPersonajes();
     nombrePersonaje.textContent = this.escenaActual.personaje || '';
     
+    // Limpieza de estado anterior
     opcionesContainer.innerHTML = '';
     cuadroDialogo.removeEventListener('click', this.manejarAvanceDialogo);
     cuadroDialogo.classList.remove('decision');
 
-    // --- ¡CAMBIO PRINCIPAL AQUÍ! ---
+    // --- ¡AQUÍ ESTÁ LA CORRECCIÓN COMPLETA! ---
+    // Este bloque gestiona correctamente tanto los diálogos como las decisiones.
 
     if (this.escenaActual.tipo === 'dialogo') {
-        // Para diálogos normales, solo mostramos el texto.
+        // Para diálogos, mostramos el texto y AÑADIMOS EL CLIC PARA AVANZAR.
         this.mostrarTextoAnimado(this.escenaActual.texto);
         cuadroDialogo.addEventListener('click', this.manejarAvanceDialogo);
 
     } else if (this.escenaActual.tipo === 'decision') {
+        // Para decisiones, quitamos el clic y preparamos los botones.
         cuadroDialogo.classList.add('decision');
 
-        // Creamos una función que contiene la lógica para mostrar los botones.
+        // Función para mostrar los botones DESPUÉS de que el texto termine.
         const mostrarOpciones = () => {
             this.escenaActual.opciones.forEach(opcion => {
                 if (opcion.condicion && !this.evaluarCondicion(opcion.condicion)) {
-                    return;
+                    return; // No muestra la opción si la condición no se cumple
                 }
                 const boton = document.createElement('button');
                 boton.textContent = opcion.texto;
@@ -587,8 +590,7 @@ renderizar() {
             });
         };
 
-        // Mostramos el texto y le pasamos la función "mostrarOpciones"
-        // para que se ejecute al terminar.
+        // Llamamos a la máquina de escribir y le pasamos la función para ejecutar al final.
         this.mostrarTextoAnimado(this.escenaActual.texto, mostrarOpciones);
     }
 }

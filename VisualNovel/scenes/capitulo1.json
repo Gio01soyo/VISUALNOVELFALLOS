@@ -1,65 +1,1375 @@
 [
   {
-    "id": "dialogo_sayori_1",
-    "tipo": "dialogo",
-    "bgm": "assets/sfx/doki.mpeg",
-    "imagenFondo": "assets/bg/Garden1.png",
-    "personaje": "Sayori",
-    "personajes": [
-      { "nombre": "Monika", "sprite": "assets/ch/Monika_Neutral.webp", "posicion": "izquierda" },
-      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha" }
-    ],
-    "texto": "...",
-    "siguiente": "dialogo_monika_1"
+    "id": "inicio_capitulo",
+    "tipo": "imagen",
+    "imagen": "assets/bg/capituloinicio.jpg",
+    "sfx": "assets/sfx/intro1.mp3",
+    "siguiente": "escena_1"
   },
   {
-    "id": "dialogo_monika_1",
+    "id": "escena_1",
+    "tipo": "dialogo",
+    "spriteHablandoAutomatico": false,
+    "bgm": "assets/sfx/Okay_Everyone.mp3",
+    "imagenFondo": "assets/bg/Club1.png",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Ah, que bonito día para ser yo.",
+    "siguiente": "escena_2" 
+  },
+  {
+    "id": "escena_2",
+    "tipo": "dialogo",
+    "personaje": "",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda","estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha","estado": "inactivo" }
+    ],
+    "texto": "*Una sayori salvaje aparece*",
+    "siguiente": "escena_2.1"
+  },
+  {
+    "id": "escena_2.1",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando.webp", "posicion": "izquierda","estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha","estado": "inactivo" }
+    ],
+    "texto": "Ah, hola Sayori que cuentas ?",
+    "siguiente": "escena_3"
+  },
+  {
+    "id": "escena_3",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda","estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha","estado": "activo" }
+    ],
+    "texto": "Números.",
+    "siguiente": "escena_4"
+  },
+  {
+    "id": "escena_4",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "...",
+    "siguiente": "escena_5"
+  },
+  {
+    "id": "escena_5",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Mi culpa por preguntar...",
+    "siguiente": "escena_6"
+  },
+  {
+    "id": "escena_6",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "JAJAJJAJS perdón, es divertido molestarte.",
+    "siguiente": "escena_7"
+  },
+  {
+    "id": "escena_7",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "si, ya vi...",
+    "siguiente": "escena_8"
+  },
+  {
+    "id": "escena_8",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Dedo.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "En fin, ¿te diste cuenta?",
+    "siguiente": "escena_9"
+  },
+  {
+    "id": "escena_9",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Hablando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¿De que hablas?",
+    "siguiente": "escena_10"
+  },
+  {
+    "id": "escena_10",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¡Ahora somos Full HD 4K, mira esa interfaz papu!",
+    "siguiente": "escena_11"
+  },
+  {
+    "id": "escena_11",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa_Falsa.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Ora tú, creo que sí te volvió loca que el MC se fuera con una trans.",
+    "siguiente": "escena_12"
+  },
+  {
+    "id": "escena_12",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Nerviosa.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "No hablemos de eso...",
+    "siguiente": "escena_13"
+  },
+  {
+    "id": "escena_13",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "sfx": "assets/sfx/heart.mp3",
+    "personajes": [
+        { "nombre": "Monika", "sprite": "assets/ch/Monika_Emocionada.webp", "posicion": "izquierda" },
+        { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha" }
+    ],
+    "texto": "¡Pero ya somos una novela de verdad! Puedes cargar, salvar, bajar volumen... es increíble.",
+    "siguiente": "escena_14"
+  },
+  {
+    "id": "escena_14",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Emocionada.webp", "posicion": "izquierda","estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha","estado": "activo" }
+    ],
+    "texto": "Monika, deja de romper la 4ta pared, ya sabes que yo no puedo verla.",
+    "siguiente": "escena_15"
+  },
+  {
+    "id": "escena_15",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Cerrados.webp", "posicion": "izquierda","estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Neutral.webp", "posicion": "derecha","estado": "inactivo" }
+    ],
+    "texto": "Tienes razón...",
+    "siguiente": "escena_16"
+  },
+  {
+    "id": "escena_16",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz.webp", "posicion": "izquierda","estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Neutral.webp", "posicion": "derecha","estado": "inactivo" }
+    ],
+    "texto": "¡Pero mira, puedo hacer esto!",
+    "siguiente": "efecto_shake"
+  },
+  {
+    "id": "efecto_shake",
+    "tipo": "efecto",
+    "efecto": "shake",
+    "sfx": "assets/sfx/crash.mp3",
+    "siguiente": "escena_17"
+  },
+  {
+    "id": "escena_17",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¿No manches qué fue eso?",
+    "siguiente": "escena_18"
+  },
+  {
+    "id": "escena_18",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¿Un temblor?",
+    "siguiente": "escena_19"
+  },
+  {
+    "id": "escena_19",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Está vergas, ¿no?",
+    "siguiente": "escena_20"
+  },
+  {
+    "id": "escena_20",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando2.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¡No me asustes así Monika!",
+    "siguiente": "escena_21"
+  },
+  {
+    "id": "escena_21",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando2.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Okey, okey ya paro...",
+    "siguiente": "escena_22"
+  },
+  {
+    "id": "escena_22",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Recuerdo.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Y ahora que recuerdo...",
+    "siguiente": "escena_23"
+  },
+  {
+    "id": "escena_23",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Seria_Hablando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Que no eras racista?",
+    "siguiente": "escena_24"
+  },
+  {
+    "id": "escena_24",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Seria_Hablando.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Ehmmmm",
+    "siguiente": "flashback_efecto"
+  },
+  {
+  "id": "flashback_efecto",
+  "tipo": "efecto",
+  "efecto": "flash",
+  "color": "white",
+  "sfx": "assets/sfx/flashback.mp3",
+  "duracion": 4000,
+  "siguiente": "flashback_escena_1"
+  },
+  {
+    "id": "flashback_escena_1",
+    "tipo": "dialogo",
+    "bgm": "assets/sfx/Dreaming_Injection.mp3",
+    "imagenFondo": "assets/bg/Garden1.png",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Creo que odio a los ne...",
+    "siguiente": "flashback_escena_2"
+  },
+  {
+    "id": "flashback_escena_2",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Dedo.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa_Falsa.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¿Khe?",
+    "siguiente": "flashback_escena_3"
+  },
+  {
+    "id": "flashback_escena_3",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Dedo.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Pues lo que escuchaste boba, odio a los color cartón.",
+    "siguiente": "flashback_escena_4"
+  },
+  {
+    "id": "flashback_escena_4",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Nomames ¿Porque wey?",
+    "siguiente": "flashback_escena_5"
+  },
+  {
+    "id": "flashback_escena_5",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Alch solo por negros la nt.",
+    "siguiente": "fin_flashback"
+  },
+  {
+    "id": "fin_flashback",
+    "tipo": "efecto",
+    "efecto": "flash",
+    "color": "white",
+    "duracion": 1500,
+    "sfx": "assets/sfx/Disco_Rayado.mp3",
+    "siguiente": "flashback_fin_real"
+  },
+   {
+    "id": "flashback_fin_real",
+    "tipo": "dialogo",
+    "bgm": "assets/sfx/Poem_Panic.mp3",
+    "imagenFondo": "assets/bg/club1.png",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo"  }
+    ],
+    "texto": "Vamos cerrando el ortito Sayori.",
+    "siguiente": "nuevo_juego"
+  },
+  {
+    "id": "nuevo_juego",
     "tipo": "dialogo",
     "personaje": "Monika",
     "personajes": [
       { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando.webp", "posicion": "izquierda" },
-      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha" }
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha" }
     ],
-    "texto": "Sabía que te encontraría aquí. ¿Qué sucede?",
-    "siguiente": "dialogo_sayori_2"
+    "texto": "Nuevo juego, nueva vida.",
+    "siguiente": "sayori_replica_1"
   },
   {
-    "id": "dialogo_sayori_2",
+    "id": "sayori_replica_1",
     "tipo": "dialogo",
     "personaje": "Sayori",
     "personajes": [
-      { "nombre": "Monika", "sprite": "assets/ch/Monika_Neutral.webp", "posicion": "izquierda" },
-      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Seria_Hablando.webp", "posicion": "derecha" }
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
     ],
-    "texto": "Es el bosque. Ha estado demasiado silencioso últimamente.",
-    "siguiente": "antes_del_cg"
+    "texto": "Oye, pero si te pasaste, no estuvo gracioso.",
+    "siguiente": "monika_insiste"
   },
   {
-      "id": "antes_del_cg",
-      "tipo": "dialogo",
-      "personaje": "Monika",
-      "personajes": [
-      { "nombre": "Monika", "sprite": "assets/ch/Monika_Neutral.webp", "posicion": "izquierda" },
-      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha" }
-      ],
-      "texto": "A veces, en la calma del jardín, siento que puedo ser yo misma.",
-      "siguiente": "momento_especial_cg"
-    },
-    {
-      "id": "momento_especial_cg",
-      "tipo": "mostrar_cg",
-      "imagen": "assets/cg/Monika.webp",
-      "siguiente": "despues_del_cg"
-    },
-    {
-      "id": "despues_del_cg",
-      "tipo": "dialogo",
-      "personaje": "Monika",
-      "personajes": [
-      { "nombre": "Monika", "sprite": "assets/ch/Monika_Neutral.webp", "posicion": "izquierda" },
-      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha" }
-      ],
-      "texto": "Gracias por compartir este momento conmigo.",
-      "siguiente": "fin"
-    }
+    "id": "monika_insiste",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Vaaamoos, admite que si fue un poquito gracioso 🥺",
+    "siguiente": "sayori_niega"
+  },
+  {
+    "id": "sayori_niega",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "No lo fue Monika, no digas mmds.",
+    "siguiente": "monika_pregunta"
+  },
+  {
+    "id": "monika_pregunta",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Bueno, ¿y que quieres que haga?",
+    "siguiente": "monika_pregunta_2"
+  },
+  {
+    "id": "monika_pregunta_2",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¿Que vaya a África a ayudar a los negros?",
+    "siguiente": "monika_pregunta_3"
+  },
+  {
+    "id": "monika_pregunta_3",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_decepcionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¿Qué tal si se me pega lo mugroso?",
+    "siguiente": "sayori_acusa"
+  },
+  {
+    "id": "sayori_acusa",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Emocionada.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada_Hablando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Ya lo ves. Sigues siendo racista.",
+    "siguiente": "monika_admite"
+  },
+  {
+    "id": "monika_admite",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada2.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Un poquito nomás.",
+    "siguiente": "sayori_piensa"
+  },
+  {
+    "id": "sayori_piensa",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Pensando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "(No le creo ni un poquito)",
+    "siguiente": "monika_lee_mente"
+  },
+  {
+    "id": "monika_lee_mente",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Pensando.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¿Sabes que puedo leer tus pensamientos?",
+    "siguiente": "sayori_sorprendida"
+  },
+  {
+    "id": "sayori_sorprendida",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_hablando2.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "verga...",
+    "siguiente": "monika_cede"
+  },
+  {
+    "id": "monika_cede",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Bueno, quizás tengas razón...",
+    "siguiente": "monika_excusa"
+  },
+  {
+    "id": "monika_excusa",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Impresionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Pero qué importa, no hay sprites de negros en este juego, así que da igual.",
+    "siguiente": "sayori_insiste"
+  },
+  {
+    "id": "sayori_insiste",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Eso no importa, no debes ser racista.",
+    "siguiente": "monika_desafia"
+  },
+  {
+    "id": "monika_desafia",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Impresionada.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¿Y que vas a hacer, eh?",
+    "siguiente": "sayori_idea"
+  },
+  {
+    "id": "sayori_idea",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¡Tengo la idea perfecta!, espérame.",
+    "siguiente": "timeskip"
+  },
+  {
+    "id": "timeskip",
+    "tipo": "imagen",
+    "imagen": "assets/bg/5minutos.png",
+    "sfx": "assets/sfx/5minutos.mp3",
+    "bgm": "assets/sfx/Daijobou.mp3",
+    "siguiente": "sayori_regresa"
+  },
+  {
+    "id": "sayori_regresa",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Listo.",
+    "siguiente": "monika_duda"
+  },
+  {
+    "id": "monika_duda",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Nerviosa.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "¿Qué hiciste?",
+    "siguiente": "sayori_misteriosa"
+  },
+  {
+    "id": "sayori_misteriosa",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Dedo.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Ya lo verás...",
+    "siguiente": "tocan_la_puerta"
+  },
+  {
+    "id": "tocan_la_puerta",
+    "tipo": "efecto",
+    "sfx": "assets/sfx/toc.mp3",
+    "duracion": 5000,
+    "siguiente": "monika_invita"
+  },
+  {
+    "id": "monika_invita",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Ammm, ¿pásate?",
+    "siguiente": "entra_lamine1"
+  },
+  {
+    "id": "entra_lamine1",
+    "tipo": "dialogo",
+    "personaje": "",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "*Lamine Aparece*",
+    "siguiente": "entra_lamine"
+  },
+  {
+    "id": "entra_lamine",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Keonda shavas.",
+    "siguiente": "sayori_presenta"
+  },
+  {
+    "id": "sayori_presenta",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Este es Lamine Yamal, jugador del Barça.",
+    "siguiente": "sayori_explica"
+  },
+  {
+    "id": "sayori_explica",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Vas a convivir con él para que dejes de tener asquito.",
+    "siguiente": "lamine_acepta"
+  },
+  {
+    "id": "lamine_acepta",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Klaro que si shiquillas.",
+    "siguiente": "monika_amenaza"
+  },
+  {
+    "id": "monika_amenaza",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Sonrisa.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Sayori, te voy a golpear.",
+    "siguiente": "sayori_desafia"
+  },
+  {
+    "id": "sayori_desafia",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+   "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Hablando3.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Buena suerte, el creador webon no creó un código para que te muevas de ahí.",
+    "siguiente": "monika_derrotada"
+  },
+  {
+    "id": "monika_derrotada",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Neutral.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "...",
+    "siguiente": "monika_odia"
+  },
+  {
+    "id": "monika_odia",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Te odio.",
+    "siguiente": "sayori_determina"
+  },
+  {
+    "id": "sayori_determina",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Seria_Hablando.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Ódiame todo lo que quieras, pero dejarás de ser racista.",
+    "siguiente": "sayori_ordena"
+  },
+  {
+    "id": "sayori_ordena",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz2.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Lamine, haz lo tuyo.",
+    "siguiente": "lamine_habla_1"
+  },
+  {
+    "id": "lamine_habla_1",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "mira'monika no ahy que ser rasista shiquilla.",
+    "siguiente": "lamine_habla_2"
+  },
+  {
+    "id": "lamine_habla_2",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "yo tengoh' una novia güeritah, llamadah Niki Nicolem",
+    "siguiente": "lamine_habla_3"
+  },
+  {
+    "id": "lamine_habla_3",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¿La conoces?",
+    "siguiente": "monika_responde_niki"
+  },
+  {
+    "id": "monika_responde_niki",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Dedo_Nerviosa.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "¿La que hace música?",
+    "siguiente": "lamine_confirma"
+  },
+  {
+    "id": "lamine_confirma",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "esa merah'",
+    "siguiente": "monika_niega"
+  },
+  {
+    "id": "monika_niega",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta_Hablando.webp", "posicion": "izquierda", "estado": "activo" },
+       { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Si, no la conozco, no existe en este mundo pndjo.",
+    "siguiente": "lamine_punto"
+  },
+  {
+    "id": "lamine_punto",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "buenoh, el punto eh que eya meh kiere mucho",
+    "siguiente": "lamine_punto_2"
+  },
+  {
+    "id": "lamine_punto_2",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "y soi mah negro quel carbón sabei?",
+    "siguiente": "lamine_punto_3"
+  },
+  {
+    "id": "lamine_punto_3",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "sfx": "assets/sfx/heart.mp3",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Lo importante son loh sentimientos y que sepah ke son una persona komo tuh",
+    "siguiente": "lamine_pregunta_final"
+  },
+  {
+    "id": "lamine_pregunta_final",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Molesta.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Hablando.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¿Has cambiado de opinión sobre los negros?",
+    "siguiente": "narrador_guardar"
+  },
+  {
+    "id": "narrador_guardar",
+    "tipo": "dialogo",
+    "personaje": "Narrador",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Cerrados.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Se recomienda guardar en este punto.",
+    "siguiente": "decision_final_racismo"
+  },
+  {
+    "id": "decision_final_racismo",
+    "tipo": "decision",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada_Cerrados.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "¿Has cambiado de opinión sobre los negros?",
+    "opciones": [
+      {
+        "texto": "No la neta no, me siguen cagando.",
+        "siguiente": "ruta_mala_1",
+        "efectos": [{ "variable": "afecto_sayori", "operacion": "restar", "valor": 5 }]
+      },
+      {
+        "texto": "Tienes razón... No debí haber dicho esos comentarios.",
+        "siguiente": "ruta_neutral_1"
+      },
+      {
+        "texto": "Tienes toda la maldita razón. Debo cambiar mi vida...",
+        "siguiente": "ruta_buena_1",
+        "efectos": [{ "variable": "afecto_sayori", "operacion": "sumar", "valor": 5 }]
+      }
+    ]
+  },
+  {
+    "id": "ruta_mala_1",
+    "tipo": "dialogo",
+    "bgm": "assets/sfx/Halloween.mp3",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Dedo.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada3.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal.png", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "No la neta no, me siguen cagando.",
+    "siguiente": "ruta_mala_2"
+  },
+  {
+    "id": "ruta_mala_2",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada3.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Enojado2.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Nonono mushasha eso tah'mal.",
+    "siguiente": "ruta_mala_3"
+  },
+  {
+    "id": "ruta_mala_3",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada3.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Enojado2.png", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Io me boi, no aprendiste nah'",
+    "siguiente": "ruta_mala_3.1"
+  },
+   {
+    "id": "ruta_mala_3.1",
+    "tipo": "dialogo",
+    "personaje": "",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Decepcionada3.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "*Lamine se va*",
+    "siguiente": "ruta_mala_4"
+  },
+  {
+    "id": "ruta_mala_4",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "No manches Monika.",
+    "siguiente": "ruta_mala_5"
+  },
+  {
+    "id": "ruta_mala_5",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¡Le tuve que pagar $1000 dólares para que viniera!",
+    "siguiente": "ruta_mala_6"
+  },
+  {
+    "id": "ruta_mala_6",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Reclamando.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Y sigues siendo racista. ¡Te odio!",
+    "siguiente": "ruta_mala_7"
+  },
+  {
+    "id": "ruta_mala_7",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Hablando2.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Oigan, ¿qué hacen?",
+    "siguiente": "ruta_mala_8"
+  },
+  {
+    "id": "ruta_mala_8",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Hablando1.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Acabo de ver a Lamine Yamal saliendo del salón.",
+    "siguiente": "ruta_mala_9"
+  },
+  {
+    "id": "ruta_mala_9",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Molesta1.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¿Cómo chngados entró si la escuela tiene seguridad?",
+    "siguiente": "ruta_mala_10"
+  },
+  {
+    "id": "ruta_mala_10",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Feliz2.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Molesta1.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¿Y por qué Sayori está llorando?",
+    "siguiente": "ruta_mala_11"
+  },
+  {
+    "id": "ruta_mala_11",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Dedo.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Ah lo de Yamal es fácil de explicar.",
+    "siguiente": "ruta_mala_12"
+  },
+  {
+    "id": "ruta_mala_12",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+     "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Dedo.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Triste2.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Saltó la barda como el negro que es.",
+    "siguiente": "ruta_mala_13"
+  },
+  {
+    "id": "ruta_mala_13",
+    "tipo": "efecto",
+    "efecto": "shake",
+    "sfx": "assets/sfx/crash.mp3",
+    "siguiente": "ruta_mala_14"
+  },
+  {
+    "id": "ruta_mala_14",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Llorando.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "WAAAAHHHH",
+    "siguiente": "ruta_mala_15"
+  },
+  {
+    "id": "ruta_mala_15",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+   "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Decepcionada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Llorando.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Hablando3.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Okey mejor no pregunto, me voy a seguir besando con Yuri, chaoo.",
+    "siguiente": "bad_ending"
+  },
+  {
+    "id": "bad_ending",
+    "tipo": "dialogo",
+    "sfx": "assets/sfx/heart.mp3",
+    "imagenFondo": "assets/bg/Club1.png",
+    "personaje": "Narrador",
+    "texto": "¡ El club nunca volvió a ser el mismo :D !",
+    "siguiente": "bad_ending2"
+  },
+   {
+    "id": "bad_ending2",
+    "tipo": "dialogo",
+    "personaje": "Narrador",
+    "texto": "ERES UN MONSTRUO :D - FINAL MALO",
+    "siguiente": "bad_ending3"
+  },
+  {
+    "id": "bad_ending3",
+    "tipo": "mostrar_cg",
+    "imagen": "assets/cg/bad_ending2.png",
+    "siguiente": "volver_al_menu"
+  },
+  {
+    "id": "ruta_neutral_1",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Tienes razón... No debí haber dicho esos comentarios.",
+    "siguiente": "ruta_neutral_2"
+  },
+  {
+    "id": "ruta_neutral_2",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Feliz.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Mu'bien yo sabiah que podías hacerlo.",
+    "siguiente": "ruta_neutral_3"
+  },
+  {
+    "id": "ruta_neutral_3",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "texto": "Oiii pero mira la hora, me ocupan en el partidoh, me voy mushashas kuidense.",
+    "siguiente": "ruta_neutral_4"
+  },
+  {
+    "id": "ruta_neutral_4",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "Bai Lamine Yamal, gracias por ayudarme.",
+    "siguiente": "ruta_neutral_5"
+  },
+  {
+    "id": "ruta_neutral_5",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+        { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Feliz.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "No e nah, yo debería darte lah gracias por ayudarmeh a conquistar a la nikih.",
+    "siguiente": "ruta_neutral_6"
+  },
+  {
+    "id": "ruta_neutral_6",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "texto": "¡No fue nada, ya sabes que yo soy experta en el amor!",
+    "siguiente": "ruta_neutral_7"
+  },
+  {
+    "id": "ruta_neutral_7",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Feliz.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Aorah si ya me boi.",
+    "siguiente": "ruta_neutral_8"
+  },
+  {
+    "id": "ruta_neutral_8",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" }
+    ],
+    "texto": "Perdón Sayori, no entendía el peso de mis palabras.",
+    "siguiente": "ruta_neutral_9"
+  },
+  {
+    "id": "ruta_neutral_9",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "No te preocupes Monika, lo importante es aprender de ello.",
+    "siguiente": "ruta_neutral_10"
+  },
+  {
+    "id": "ruta_neutral_10",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "texto": "Oye y a todo esto, ¿dónde está Natsuki y Yuri?",
+    "siguiente": "ruta_neutral_11"
+  },
+  {
+    "id": "ruta_neutral_11",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¿Me llamaban?",
+    "siguiente": "ruta_neutral_12"
+  },
+  {
+    "id": "ruta_neutral_12",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "activo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Oh, hola Natsuki, ¿en dónde has estado?",
+    "siguiente": "ruta_neutral_13"
+  },
+  {
+    "id": "ruta_neutral_13",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "personajes": [
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Sonrojada.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "Digamos que... haciendo ejercicio, jeje.",
+    "siguiente": "ruta_neutral_14"
+  },
+  {
+    "id": "ruta_neutral_14",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "texto": "Pero tú odias el ejercicio.",
+    "siguiente": "ruta_neutral_15"
+  },
+  {
+    "id": "ruta_neutral_15",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "texto": "Si, ignóralo. ¿De qué estaban hablando?",
+    "siguiente": "ruta_neutral_16"
+  },
+  {
+    "id": "ruta_neutral_16",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "texto": "Ví a un negro saliendo del salón.",
+    "siguiente": "ruta_neutral_17"
+  },
+  {
+    "id": "ruta_neutral_17",
+    "tipo": "dialogo",
+    "personaje": "Natsuki",
+    "texto": "JAJA que pd su parecía un frijol con pelo amarillo, de seguro era...",
+    "siguiente": "ruta_neutral_18"
+  },
+  {
+    "id": "ruta_neutral_18",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Asustada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Natsuki", "sprite": "assets/ch/Natsuki_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "No, espera, ¡NATSUKI NO!",
+    "siguiente": "ruta_neutral_19"
+  },
+  {
+    "id": "ruta_neutral_19",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Enojada.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "...",
+    "siguiente": "ruta_neutral_20"
+  },
+  {
+    "id": "ruta_neutral_20",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "texto": "Natsuki, espérame 5 minutos.",
+    "siguiente": "ruta_neutral_21"
+  },
+  {
+    "id": "ruta_neutral_21",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "texto": "NO, ESPERA, ¡NOOO!",
+    "siguiente": "neutral_ending"
+  },
+  {
+    "id": "neutral_ending",
+    "tipo": "imagen",
+    "imagen": "assets/bg/neutral_ending.png",
+    "siguiente": "volver_al_menu"
+  },
+  {
+    "id": "ruta_buena_1",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Hablando_Preocupada.webp", "posicion": "izquierda", "estado": "activo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Normal.webp", "posicion": "derecha", "estado": "inactivo" },
+      { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Normal.webp", "posicion": "centro", "estado": "inactivo" }
+    ],
+    "texto": "Tienes toda la maldita razón. Debo cambiar mi vida, no puedo seguir así...",
+    "siguiente": "ruta_buena_2"
+  },
+  {
+    "id": "ruta_buena_2",
+    "tipo": "dialogo",
+    "personaje": "Lamine Yamal",
+    "personajes": [
+        { "nombre": "Lamine", "sprite": "assets/ch/Lamine_Yamal_Feliz.webp", "posicion": "centro", "estado": "activo" }
+    ],
+    "texto": "¡Esa es la actitud, shiquilla! Me alegra que lo entiendas.",
+    "siguiente": "ruta_buena_3"
+  },
+  {
+    "id": "ruta_buena_3",
+    "tipo": "dialogo",
+    "personaje": "Sayori",
+    "personajes": [
+      { "nombre": "Monika", "sprite": "assets/ch/Monika_Normal.webp", "posicion": "izquierda", "estado": "inactivo" },
+      { "nombre": "Sayori", "sprite": "assets/ch/Sayori_Feliz.webp", "posicion": "derecha", "estado": "activo" }
+    ],
+    "texto": "¡Estoy muy orgullosa de ti, Monika!",
+    "siguiente": "ruta_buena_4"
+  },
+  {
+    "id": "ruta_buena_4",
+    "tipo": "dialogo",
+    "personaje": "Monika",
+    "texto": "Gracias a los dos por abrirme los ojos.",
+    "siguiente": "good_ending"
+  },
+  {
+    "id": "good_ending",
+    "tipo": "imagen",
+    "imagen": "assets/bg/good_ending.png",
+    "siguiente": "volver_al_menu"
+  },
+  {
+      "id": "volver_al_menu",
+      "tipo": "operacion",
+      "efectos": [],
+      "siguiente": "inicio_capitulo"
+  }
 ]

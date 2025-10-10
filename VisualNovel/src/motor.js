@@ -7,41 +7,39 @@ class MotorNovelaVisual {
         this.guion = []; 
         this.escenaActual = null;
         this.elementosDOM = this.obtenerElementosDOM(selectoresDOM);        
-        // Mapeo de elementos de personajes para fácil acceso
         this.elementosPersonajes = {
             izquierda: this.elementosDOM.contenedorPersonajes.querySelector('#personaje-izquierda'),
             centro: this.elementosDOM.contenedorPersonajes.querySelector('#personaje-centro'),
             derecha: this.elementosDOM.contenedorPersonajes.querySelector('#personaje-derecha'),
         };
-        // Parámetros para la máquina de escribir
         this.velocidadTexto = 50; 
         this.animacionTextoEnCurso = false;
         this.intervaloTexto = null;
         this.superposicion = document.querySelector('#superposicion-transicion');
         this.manejarAvanceDialogo = this.manejarAvanceDialogo.bind(this);
-        // --- NUEVO: Propiedades para estado y guardado ---
-        this.modoMenu = null; // 'guardar' o 'cargar'
+        this.modoMenu = null;
         this.ranurasGuardado = 5;
         this.prefijoLocalStorage = 'vn_save_slot_';
         this.archivoGuionActual = null;
         this.fondoActual = '';
         this.bgmActual = null;
-         // --- NUEVO: Gestor de Variables del Juego ---
-        this.variables = {}; // Almacena el estado del juego (afecto, inventario, etc.)
-
-        this.elementosDOM = this.obtenerElementosDOM(selectoresDOM);
-
-        // Conectar los botones de la UI a los métodos del motor
-        this.conectarControlesUI();
+        this.variables = {};
         this.historialDialogo = [];
-        this.listaMaestraCGs = [ // Define aquí TODOS los CGs de tu juego
-            "assets/cg/Monika.webp",
-            "assets/cg/sayori.webp"
+        this.listaMaestraCGs = [
+            "assets/cg/Monikas.png",
+            "assets/cg/bad_ending2.png",
         ];
         this.cgsDesbloqueados = JSON.parse(localStorage.getItem('cgs_desbloqueados_vn')) || [];
+        this.canalesBGM = [this.elementosDOM.audioBgm1, this.elementosDOM.audioBgm2];
+        this.canalBgmActivo = 0;
+        this.ambienteActual = null;
+        this.spriteHablandoAutomatico = true; // La función estará activada por defecto
     }
+
+    
      // --- NUEVO: Método de Inicialización Principal ---
    inicializar() {
+        this.inicializarAvisoFullscreen();
         this.inicializarOpciones();
         this.inicializarMenuPrincipal();
         // Conectamos los controles que están DENTRO del juego
@@ -51,9 +49,9 @@ class MotorNovelaVisual {
         this.elementosDOM.botonHistorial.addEventListener('click', () => this.abrirHistorial());
         this.elementosDOM.botonCerrarHistorial.addEventListener('click', () => this.cerrarHistorial());
         this.elementosDOM.botonCerrarGaleria.addEventListener('click', () => this.cerrarGaleria());
+        this.elementosDOM.botonVolverMenu.addEventListener('click', () => this.volverAlMenuPrincipal());
     }
     
-    // --- NUEVO: Lógica del Menú Principal ---
     inicializarMenuPrincipal() {
         const menu = this.elementosDOM.menuPrincipal;
         if (!menu) return;
@@ -66,9 +64,9 @@ class MotorNovelaVisual {
 
             switch (accion) {
                 case 'nueva-partida':
-                     // Reiniciamos las variables a su estado inicial
                     this.reiniciarVariables(); 
-                    this.reproducirSFX('assets/sfx/inicio_partida.wav');
+                    this.reproducirSFX('assets/sfx/inicio_partida.mp3');
+                    
                     this.superposicion.classList.add('activa');
                     await new Promise(resolve => setTimeout(resolve, 600));
                     
@@ -76,9 +74,49 @@ class MotorNovelaVisual {
                     this.elementosDOM.juegoContainer.classList.remove('oculto');
                     this.elementosDOM.controlesJuego.classList.remove('oculto');
                     
-                    // Llamamos a iniciarJuego, que AHORA se encarga del fade-in
-                    this.iniciarJuego('scenes/capitulo1.json');
+                    this.archivoGuionActual = 'scenes/capitulo1.json';
+                    try {
+                        const respuesta = await fetch(this.archivoGuionActual);
+                        if (!respuesta.ok) throw new Error(`Error al cargar el guion: ${respuesta.statusText}`);
+                        this.guion = await respuesta.json();
+
+                        const primeraEscena = this.guion[0];
+
+                        this.escenaActual = primeraEscena;
+                        this.gestionarAudio(); 
+
+                        this.elementosDOM.cgImagen.src = primeraEscena.imagen;
+                        this.elementosDOM.pantallaCG.classList.remove('oculta');
+                        this.elementosDOM.juegoContainer.classList.add('cg-activo');
+
+                        this.superposicion.classList.remove('activa');
+
+                        await new Promise(resolve => {
+                            const cerrarHandler = async () => {
+                                this.elementosDOM.pantallaCG.removeEventListener('click', cerrarHandler);
+                                this.superposicion.classList.add('activa');
+                                await new Promise(r => setTimeout(r, 500));
+                                resolve();
+                            };
+                            this.elementosDOM.pantallaCG.addEventListener('click', cerrarHandler);
+                        });
+
+                        this.elementosDOM.pantallaCG.classList.add('oculta');
+                        this.elementosDOM.juegoContainer.classList.remove('cg-activo');
+                        
+                        // --- ¡CORRECCIÓN PARA EL JUEGO ATASCADO! ---
+                        // Preparamos la siguiente escena mientras la pantalla está en negro...
+                        await this.avanzarEscena(primeraEscena.siguiente);
+                        // ...y AHORA hacemos el fade-in para revelarla.
+                        this.superposicion.classList.remove('activa');
+
+                    } catch (error) {
+                        console.error("No se pudo iniciar el juego:", error);
+                        this.superposicion.classList.remove('activa');
+                    }
                     break;
+                    
+                // ... el resto de los 'case' no cambian ...
                 case 'cargar-partida':
                     this.abrirMenu('cargar');
                     break;
@@ -95,54 +133,70 @@ class MotorNovelaVisual {
         });
     }
 
-    // --- NUEVO: Lógica de la Pantalla de Opciones ---
+// EN: src/motor.js
+
     inicializarOpciones() {
-        // Cargar opciones guardadas al inicio
-        const opcionesGuardadas = localStorage.getItem('opciones_vn');
-        if (opcionesGuardadas) {
-            const opciones = JSON.parse(opcionesGuardadas);
-            this.elementosDOM.sliderVolumenBGM.value = opciones.volumenBgm;
-            this.elementosDOM.sliderVolumenSFX.value = opciones.volumenSfx;
-            // El valor del slider se invierte porque un valor más alto (100) debe ser más rápido (intervalo más corto)
-            this.elementosDOM.sliderVelocidadTexto.value = 110 - opciones.velocidadTexto;
+    // --- ¡ESTE MÉTODO COMPLETO HA SIDO CORREGIDO! ---
 
-            this.elementosDOM.audioBGM.volume = opciones.volumenBgm;
-            this.elementosDOM.audioSFX.volume = opciones.volumenSfx;
-            this.velocidadTexto = opciones.velocidadTexto;
-        } else {
-            // Si no hay opciones guardadas, aplicar valores por defecto de los sliders
-            this.elementosDOM.audioBGM.volume = this.elementosDOM.sliderVolumenBGM.value;
-            this.elementosDOM.audioSFX.volume = this.elementosDOM.sliderVolumenSFX.value;
-            this.velocidadTexto = 110 - this.elementosDOM.sliderVelocidadTexto.value;
-        }
+    // Función auxiliar para aplicar el volumen a AMBOS canales de BGM
+    const aplicarVolumenBGM = (volumen) => {
+        this.canalesBGM.forEach(canal => canal.volume = volumen);
+    };
 
-        // Añadir listeners para guardar cambios en tiempo real
-        this.elementosDOM.sliderVolumenBGM.addEventListener('input', (e) => {
-            this.elementosDOM.audioBGM.volume = e.target.value;
-            this.guardarOpciones();
-        });
-        this.elementosDOM.sliderVolumenSFX.addEventListener('input', (e) => {
-            this.elementosDOM.audioSFX.volume = e.target.value;
-            this.guardarOpciones();
-        });
-        this.elementosDOM.sliderVelocidadTexto.addEventListener('input', (e) => {
-            // Invertimos el valor: un slider más alto significa un intervalo de tiempo más bajo (más rápido)
-            this.velocidadTexto = 110 - e.target.value; 
-            this.guardarOpciones();
-        });
-
-        this.elementosDOM.botonVolverOpciones.addEventListener('click', () => this.cerrarMenuOpciones());
-        this.elementosDOM.botonOpcionesJuego.addEventListener('click', () => this.abrirMenuOpciones());
+    const opcionesGuardadas = localStorage.getItem('opciones_vn');
+    if (opcionesGuardadas) {
+        const opciones = JSON.parse(opcionesGuardadas);
+        
+        // Cargar y aplicar valores guardados
+        this.elementosDOM.sliderVolumenBGM.value = opciones.volumenBgm;
+        this.elementosDOM.sliderVolumenAmbiente.value = opciones.volumenAmbiente;
+        this.elementosDOM.sliderVolumenSFX.value = opciones.volumenSfx;
+        this.elementosDOM.sliderVelocidadTexto.value = 110 - opciones.velocidadTexto;
+        
+        // Aplicar a los elementos de audio correctos
+        aplicarVolumenBGM(opciones.volumenBgm);
+        this.elementosDOM.audioSFX.volume = opciones.volumenSfx;
+        this.velocidadTexto = opciones.velocidadTexto;
+    } else {
+        // Aplicar valores por defecto de los sliders
+        aplicarVolumenBGM(this.elementosDOM.sliderVolumenBGM.value);
+        this.elementosDOM.audioAmbiente.volume = this.elementosDOM.sliderVolumenAmbiente.value;
+        this.elementosDOM.audioSFX.volume = this.elementosDOM.sliderVolumenSFX.value;
+        this.velocidadTexto = 110 - this.elementosDOM.sliderVelocidadTexto.value;
     }
 
+    // Añadir listeners para guardar cambios en tiempo real
+    this.elementosDOM.sliderVolumenBGM.addEventListener('input', (e) => {
+        aplicarVolumenBGM(e.target.value);
+        this.guardarOpciones();
+    });
+    this.elementosDOM.sliderVolumenAmbiente.addEventListener('input', (e) => {
+        this.elementosDOM.audioAmbiente.volume = e.target.value;
+        this.guardarOpciones();
+    });
+    this.elementosDOM.sliderVolumenSFX.addEventListener('input', (e) => {
+        this.elementosDOM.audioSFX.volume = e.target.value;
+        this.guardarOpciones();
+    });
+    this.elementosDOM.sliderVelocidadTexto.addEventListener('input', (e) => {
+        this.velocidadTexto = 110 - e.target.value; 
+        this.guardarOpciones();
+    });
+
+    this.elementosDOM.botonVolverOpciones.addEventListener('click', () => this.cerrarMenuOpciones());
+    this.elementosDOM.botonOpcionesJuego.addEventListener('click', () => this.abrirMenuOpciones());
+}
     guardarOpciones() {
-        const opciones = {
-            volumenBgm: this.elementosDOM.audioBGM.volume,
-            volumenSfx: this.elementosDOM.audioSFX.volume,
-            velocidadTexto: this.velocidadTexto
-        };
-        localStorage.setItem('opciones_vn', JSON.stringify(opciones));
-    }
+    // --- ¡ESTE MÉTODO COMPLETO HA SIDO CORREGIDO! ---
+    const opciones = {
+        // Lee el valor directamente del slider, que es la fuente de verdad
+        volumenBgm: this.elementosDOM.sliderVolumenBGM.value, 
+        volumenAmbiente: this.elementosDOM.sliderVolumenAmbiente.value,
+        volumenSfx: this.elementosDOM.sliderVolumenSFX.value,
+        velocidadTexto: this.velocidadTexto
+    };
+    localStorage.setItem('opciones_vn', JSON.stringify(opciones));
+}
 
     abrirMenuOpciones() {
         this.elementosDOM.pantallaOpciones.classList.remove('oculta');
@@ -171,48 +225,81 @@ class MotorNovelaVisual {
         console.log("Variables del juego reiniciadas:", this.variables);
     }
     
-    // --- LÓGICA DE TRANSICIÓN DE ESCENA ACTUALIZADA ---
-    async mostrarEscena(id) {
-        // 1. Iniciar Fade-out a negro
-        if (!this.superposicion.classList.contains('activa')) {
-            this.superposicion.classList.add('activa');
-            await new Promise(resolve => setTimeout(resolve, 500));
-        } // Espera la transición CSS
+    async transicionEscena(id) {
+        // 1. Inicia la transición a negro.
+        this.superposicion.classList.add('activa');
+        // 2. ¡CRÍTICO! Espera a que la animación termine y la pantalla esté completamente negra.
+        await new Promise(resolve => setTimeout(resolve, 500)); 
 
-        // 2. Actualizar todo mientras la pantalla está en negro
-        let escena = this.guion.find(escena => escena.id === id);
-        if (!escena) {
-            console.error(`No se encontró la escena con el id: ${id}`);
-            this.superposicion.classList.remove('activa');
-            return;
-        }
-        this.escenaActual = escena;
+        // 3. MIENTRAS la pantalla está en negro, prepara la nueva escena (cambia fondo, personajes, etc.).
+        await this.avanzarEscena(id);
 
-        if (escena.tipo === 'mostrar_cg') {
-            await this.mostrarCG(escena.imagen); // Muestra el CG y espera a que el jugador haga clic
-            this.mostrarEscena(escena.siguiente); // Continúa a la siguiente escena
-            return;
-        }
-
-        if (escena.tipo === 'operacion') {
-            this.procesarEfectos(escena.efectos);
-            // Saltamos a la siguiente escena sin renderizar nada
-            this.mostrarEscena(escena.siguiente); 
-            return; // Detenemos la ejecución aquí
-        }
-
-        if (escena.tipo === 'condicion') {
-            const siguienteEscenaId = this.evaluarCondiciones(escena);
-            // Saltamos a la escena resultante de la condición
-            this.mostrarEscena(siguienteEscenaId);
-            return; // Detenemos la ejecución aquí
-        }
-
-        this.gestionarAudio();
-        this.renderizar(); // Renderiza la nueva escena OCULTA
-
-        // 3. Iniciar Fade-in para revelar la nueva escena
+        // 4. Inicia la transición de vuelta (fade-in) para revelar la nueva escena ya lista.
         this.superposicion.classList.remove('activa');
+    }
+
+async avanzarEscena(id) {
+    let escena = this.guion.find(escena => escena.id === id);
+    if (!escena) {
+        console.error(`No se encontró la escena con el id: ${id}`);
+        return;
+    }
+    this.escenaActual = escena;
+
+    // --- ¡NUEVA LÓGICA DEL INTERRUPTOR! ---
+    // Comprueba si la escena actual tiene la propiedad para cambiar el modo.
+    if (escena.hasOwnProperty('spriteHablandoAutomatico')) {
+        this.spriteHablandoAutomatico = escena.spriteHablandoAutomatico;
+        console.log(`Sprite Hablando Automático ahora está: ${this.spriteHablandoAutomatico ? 'ACTIVADO' : 'DESACTIVADO'}`);
+    }
+
+    this.gestionarAudio();
+
+    // El resto del método no cambia...
+    if (escena.tipo === 'mostrar_cg') {
+        await this.mostrarCG(escena.imagen);
+        await this.avanzarEscena(escena.siguiente);
+        return;
+    }
+    if (escena.tipo === 'imagen') {
+        await this.mostrarImagen(escena.imagen);
+        await this.avanzarEscena(escena.siguiente);
+        return;
+    }
+    if (escena.tipo === 'operacion') {
+        this.procesarEfectos(escena.efectos);
+        await this.avanzarEscena(escena.siguiente);
+        return;
+    }
+    if (escena.tipo === 'condicion') {
+        const siguienteEscenaId = this.evaluarCondiciones(escena);
+        await this.avanzarEscena(siguienteEscenaId);
+        return;
+    }
+    if (escena.tipo === 'efecto') {
+        await this.procesarEfecto(escena);
+        return;
+    }
+    this.renderizar();
+}
+    async mostrarImagen(ruta) {
+        // Esta función es idéntica a mostrarCG, pero SIN la lógica de desbloqueo.
+        this.elementosDOM.juegoContainer.classList.add('cg-activo');
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        this.elementosDOM.cgImagen.src = ruta;
+        this.elementosDOM.pantallaCG.classList.remove('oculta');
+
+        return new Promise(resolve => {
+            const cerrarHandler = async () => {
+                this.elementosDOM.pantallaCG.classList.add('oculta');
+                this.elementosDOM.pantallaCG.removeEventListener('click', cerrarHandler);
+                this.elementosDOM.juegoContainer.classList.remove('cg-activo');
+                await new Promise(r => setTimeout(r, 300));
+                resolve();
+            };
+            this.elementosDOM.pantallaCG.addEventListener('click', cerrarHandler);
+        });
     }
 
     /**
@@ -228,20 +315,24 @@ class MotorNovelaVisual {
             this.guion = await respuesta.json();
             
             if (this.guion && this.guion.length > 0) {
-                // Preparamos la primera escena SIN mostrarla todavía
-                this.escenaActual = this.guion[0];
-                this.gestionarAudio();
-                this.renderizar(); // Renderiza la escena mientras la pantalla está en negro
-                
-                // Quitamos la superposición para revelar la primera escena (fade-in)
+                // --- ¡LA CORRECCIÓN ESTÁ AQUÍ! ---
+                // Movemos la transición de entrada para que se ejecute ANTES de procesar la primera escena.
+                // Esto revela el contenedor del juego y permite la interacción con la primera escena.
                 this.superposicion.classList.remove('activa');
+                
+                // Esperamos un instante para que la animación de fade-in comience suavemente.
+                await new Promise(resolve => setTimeout(resolve, 50)); 
+
+                // Ahora procesamos la primera escena, que ya será visible para el jugador.
+                await this.avanzarEscena(this.guion[0].id);
+
             } else {
                 console.error("El guion está vacío.");
-                this.superposicion.classList.remove('activa'); // También quita la pantalla negra en caso de error
+                this.superposicion.classList.remove('activa'); // Asegurarnos de quitar el overlay en caso de error.
             }
         } catch (error) {
             console.error("No se pudo iniciar el juego:", error);
-            this.superposicion.classList.remove('activa'); // Y aquí
+            this.superposicion.classList.remove('activa'); // Asegurarnos de quitar el overlay en caso de error.
         }
     }
 
@@ -297,13 +388,17 @@ class MotorNovelaVisual {
             personajesEnPantalla: this.escenaActual.personajes || [],
             fondoActual: this.fondoActual,
             bgmActual: this.bgmActual,
-            variables: this.variables, // Guardamos el estado de las variables
-            historialDialogo: this.historialDialogo // Guardamos el historial
-            
+            ambienteActual: this.ambienteActual, // Importante añadir ambiente también
+            variables: this.variables,
+            historialDialogo: this.historialDialogo,
+            // --- ¡CORRECCIÓN CLAVE AQUÍ! ---
+            // Añadimos el estado del interruptor al archivo de guardado.
+            spriteHablandoAutomatico: this.spriteHablandoAutomatico
         };
         localStorage.setItem(this.prefijoLocalStorage + slotId, JSON.stringify(estadoJuego));
         this.renderizarSlots();
     }
+
 
     // --- CORRECCIÓN 2: Lógica de CARGAR PARTIDA ---
     async cargarPartida(slotId) {
@@ -348,42 +443,41 @@ class MotorNovelaVisual {
     }
 
     aplicarEstadoCargado(datos) {
-        // Detener animación de texto
         if (this.intervaloTexto) clearInterval(this.intervaloTexto);
         this.animacionTextoEnCurso = false;
 
-        // Restaurar fondo, BGM, personajes y texto (sin cambios)
         this.fondoActual = datos.fondoActual;
         this.elementosDOM.fondo.style.backgroundImage = `url('${this.fondoActual}')`;
-        this.bgmActual = datos.bgmActual;
-        if (this.bgmActual) { this.reproducirBGM(this.bgmActual); }
-        else { this.detenerBGM(); }
-        this.renderizarPersonajes();
+        
+        // Restaurar BGM y Ambiente
+        this.reproducirBGM(datos.bgmActual || null);
+        this.reproducirAmbiente(datos.ambienteActual || null);
+
+        this.variables = datos.variables || {};
+        this.historialDialogo = datos.historialDialogo || [];
+        
+        // --- ¡CORRECCIÓN CLAVE AQUÍ! ---
+        // Restauramos el estado del interruptor. 
+        // Si el guardado es antiguo y no tiene la propiedad, vuelve al valor por defecto (true).
+        this.spriteHablandoAutomatico = datos.spriteHablandoAutomatico !== undefined ? datos.spriteHablandoAutomatico : true;
+
+        this.renderizarPersonajes(); // Debe ir después de restaurar el interruptor
+        
         this.elementosDOM.textoDialogo.textContent = this.escenaActual.texto;
         this.elementosDOM.nombrePersonaje.textContent = this.escenaActual.personaje || '';
-        this.historialDialogo = datos.historialDialogo || []; // Restauramos el historial
-        // Limpiar y gestionar opciones
+        
         this.elementosDOM.opcionesContainer.innerHTML = '';
         this.elementosDOM.cuadroDialogo.classList.remove('decision');
         this.elementosDOM.cuadroDialogo.removeEventListener('click', this.manejarAvanceDialogo);
-        this.variables = datos.variables || {};
-
+        
         if (this.escenaActual.tipo === 'decision') {
            this.elementosDOM.cuadroDialogo.classList.add('decision');
-           this.escenaActual.opciones.forEach(opcion => {
-                const boton = document.createElement('button');
-                boton.textContent = opcion.texto;
-                boton.addEventListener('click', () => this.mostrarEscena(opcion.siguiente));
-                this.elementosDOM.opcionesContainer.appendChild(boton);
-            });
+           this.renderizarOpciones(); // Usamos la función que ya gestiona las opciones condicionales
         }
         
-        // --- ¡CORRECCIÓN AQUÍ! ---
-        // Si la escena cargada es un diálogo, nos aseguramos de que el clic para avanzar funcione.
         if (this.escenaActual.tipo === 'dialogo') {
             this.elementosDOM.cuadroDialogo.addEventListener('click', this.manejarAvanceDialogo);
         }
-        
     }
 
     /**
@@ -398,111 +492,146 @@ class MotorNovelaVisual {
         }
         return elementos;
     }
-
-    /**
-     * Busca una escena por su ID y la muestra en pantalla.
-     * @param {string|number} id - El ID de la escena a mostrar.
-     */
-    mostrarEscena(id) {
-        const escena = this.guion.find(escena => escena.id === id);
-        if (!escena) {
-            console.error(`No se encontró la escena con el id: ${id}`);
-            return;
-        }
-        this.escenaActual = escena;
-
-        // --- GESTIÓN DE AUDIO ---
-        // Se maneja aquí para que se active una sola vez por escena.
-        this.gestionarAudio();
-        
-        this.renderizar();
-    }
     
      gestionarAudio() {
-    const nuevaBGM = this.escenaActual.bgm;
-    const sfx = this.escenaActual.sfx;
+        const { bgm, ambiente, sfx } = this.escenaActual;
 
-    // Si la propiedad 'bgm' existe en la escena actual
-    if (nuevaBGM !== undefined) {
-        // Y es diferente a la música que ya está sonando
-        if (nuevaBGM !== this.bgmActual) {
-            if (nuevaBGM === null || nuevaBGM === "") {
-                // Si es nula o vacía, la detenemos
-                this.detenerBGM();
+        // Gestión de BGM (ahora usa crossfade)
+        if (bgm !== undefined && bgm !== this.bgmActual) {
+            this.reproducirBGM(bgm); // El método se encarga de la lógica de parar o cambiar
+        }
+
+        // Gestión de Ambiente
+        if (ambiente !== undefined && ambiente !== this.ambienteActual) {
+            if (ambiente === null || ambiente === "") {
+                this.detenerAmbiente();
             } else {
-                // Si es una nueva canción, la reproducimos
-                this.reproducirBGM(nuevaBGM);
+                this.reproducirAmbiente(ambiente);
             }
         }
-    }
-    // IMPORTANTE: Si la propiedad 'bgm' no existe (es undefined), no se hace nada.
-    // Esto permite que la música que ya estaba sonando continúe sin interrupción.
-
-    // La lógica de los efectos de sonido (SFX) no cambia.
-    if (sfx) {
-        this.reproducirSFX(sfx);
-    }
-}
-
-    reproducirBGM(ruta) {
-        this.bgmActual = ruta; // Guardar estado
-        // Solo cambia la música si la ruta es diferente a la actual
-        if (this.elementosDOM.audioBGM.src.endsWith(encodeURI(ruta))) return;
-        this.elementosDOM.audioBGM.src = ruta;
-        // La reproducción de audio puede fallar si el usuario no ha interactuado con la página
-        this.elementosDOM.audioBGM.play().catch(e => console.warn("La reproducción de BGM fue bloqueada por el navegador. Se requiere interacción del usuario.", e));
+        
+        if (sfx) { this.reproducirSFX(sfx); }
     }
 
-    detenerBGM() {
-        this.bgmActual = null; // Guardar estado
-        // Implementación simple de fade-out
-        let vol = this.elementosDOM.audioBGM.volume;
+    // --- MÉTODO DE CROSSFADE PARA BGM ---
+    reproducirBGM(ruta, duracion = 1.5) {
+        if (ruta === null || ruta === "") {
+            this.detenerBGM(duracion);
+            return;
+        }
+        
+        const audioActivo = this.canalesBGM[this.canalBgmActivo];
+        const audioInactivo = this.canalesBGM[1 - this.canalBgmActivo];
+        
+        this.bgmActual = ruta;
+        audioInactivo.src = ruta;
+        audioInactivo.volume = 0;
+        audioInactivo.play().catch(e => console.warn("La reproducción de BGM fue bloqueada."));
+
+        const pasos = 50;
+        const pasoTiempo = (duracion * 1000) / pasos;
+        const pasoVolumen = this.elementosDOM.sliderVolumenBGM.value / pasos;
+        let contador = 0;
+
+        const crossfadeInterval = setInterval(() => {
+            contador++;
+            const volActivo = audioActivo.volume - pasoVolumen;
+            const volInactivo = audioInactivo.volume + pasoVolumen;
+
+            audioActivo.volume = Math.max(0, volActivo);
+            audioInactivo.volume = Math.min(this.elementosDOM.sliderVolumenBGM.value, volInactivo);
+
+            if (contador >= pasos) {
+                clearInterval(crossfadeInterval);
+                audioActivo.pause();
+                audioActivo.currentTime = 0;
+                this.canalBgmActivo = 1 - this.canalBgmActivo; // Cambiamos el canal activo
+            }
+        }, pasoTiempo);
+    }
+
+     detenerBGM(duracion = 1.5) {
+        this.bgmActual = null;
+        const audioActivo = this.canalesBGM[this.canalBgmActivo];
+        
+        // Simple fade-out para el canal activo
+        let vol = audioActivo.volume;
         if (vol === 0) return;
         const fadeOut = setInterval(() => {
-            if (vol > 0.1) {
-                vol -= 0.1;
-                this.elementosDOM.audioBGM.volume = vol;
+            vol -= 0.05;
+            if (vol > 0) {
+                audioActivo.volume = vol;
             } else {
                 clearInterval(fadeOut);
-                this.elementosDOM.audioBGM.pause();
-                this.elementosDOM.audioBGM.currentTime = 0;
-                this.elementosDOM.audioBGM.volume = 1; // Resetea para la próxima vez
+                audioActivo.pause();
+                audioActivo.currentTime = 0;
+                audioActivo.volume = this.elementosDOM.sliderVolumenBGM.value;
             }
-        }, 50); // Se ejecuta cada 50ms
+        }, (duracion * 1000) / 20);
     }
 
+    reproducirAmbiente(ruta) {
+        this.ambienteActual = ruta;
+        if (this.elementosDOM.audioAmbiente.src.endsWith(encodeURI(ruta))) return;
+        this.elementosDOM.audioAmbiente.src = ruta;
+        this.elementosDOM.audioAmbiente.play().catch(e => console.warn("La reproducción de ambiente fue bloqueada."));
+    }
     reproducirSFX(ruta) {
-        this.elementosDOM.audioSFX.src = ruta;
-        this.elementosDOM.audioSFX.play().catch(e => console.warn("La reproducción de SFX fue bloqueada.", e));
+        // --- ¡CORRECCIÓN PARA EL SONIDO ENTRECORTADO! ---
+        // Se crea un objeto de Audio nuevo para cada efecto de sonido.
+        // Esto permite que varios sonidos se reproduzcan a la vez sin cortarse.
+        const audio = new Audio(ruta);
+        audio.volume = this.elementosDOM.sliderVolumenSFX.value;
+        audio.play().catch(e => console.warn("La reproducción de SFX fue bloqueada.", e));
     }
-
+    detenerAmbiente() {
+        this.ambienteActual = null;
+        this.elementosDOM.audioAmbiente.pause();
+    }
      // --- NUEVO: Procesador de Efectos de Variables ---
-    procesarEfectos(efectos) {
-        if (!efectos || !Array.isArray(efectos)) return;
+   async procesarEfecto(escena) {
+        if (escena.sfx) {
+            this.reproducirSFX(escena.sfx);
+        }
+        switch (escena.efecto) {
+            case 'shake':
+                this.elementosDOM.juegoContainer.classList.add('screenshake');
+                await new Promise(resolve => setTimeout(resolve, 500));
+                this.elementosDOM.juegoContainer.classList.remove('screenshake');
+                // Después del shake, usamos la transición estándar para evitar saltos bruscos.
+                await this.avanzarEscena(this.escenaActual.siguiente);
+                break;
+                
+            case 'flash':
+                const superposicion = this.elementosDOM.superposicion;
+                superposicion.style.backgroundColor = escena.color || 'white';
+                
+                // 1. Hacemos que la pantalla se vuelva blanca suavemente.
+                superposicion.classList.add('activa');
+                await new Promise(resolve => setTimeout(resolve, 500));
 
-        efectos.forEach(efecto => {
-            const { variable, operacion, valor } = efecto;
+                // 2. Mantenemos la pantalla en blanco por la duración que especificaste.
+                const duracionPausa = Math.max(0, (escena.duracion || 500) - 500);
+                await new Promise(resolve => setTimeout(resolve, duracionPausa));
+
+                // 3. Preparamos la siguiente escena (con su nuevo fondo) mientras todo está en blanco.
+                await this.avanzarEscena(escena.siguiente);
+
+                // 4. Hacemos la transición de vuelta para revelar la nueva escena.
+                superposicion.classList.remove('activa');
+                await new Promise(resolve => setTimeout(resolve, 500));
+
+                // 5. Limpiamos el color para que las futuras transiciones a negro funcionen.
+                superposicion.style.backgroundColor = ''; 
+                break;
+                 // --- ¡NUEVA LÓGICA AQUÍ! ---
+           default:
             
-            // Inicializa la variable si no existe
-            if (this.variables[variable] === undefined) {
-                this.variables[variable] = 0; // O un valor inicial adecuado
-            }
-
-            switch (operacion) {
-                case 'sumar':
-                    this.variables[variable] += valor;
-                    break;
-                case 'restar':
-                    this.variables[variable] -= valor;
-                    break;
-                case 'asignar':
-                    this.variables[variable] = valor;
-                    break;
-                default:
-                    console.warn(`Operación desconocida: ${operacion}`);
-            }
-        });
-        console.log("Variables actualizadas:", this.variables);
+                const duracionEfecto = Math.max(0, (escena.duracion || 500) - 500);
+                await new Promise(resolve => setTimeout(resolve, duracionEfecto));
+                this.avanzarEscena(this.escenaActual.siguiente);
+                break;
+        }
     }
     
     // --- NUEVO: Evaluador de Condiciones ---
@@ -546,54 +675,43 @@ class MotorNovelaVisual {
     }
 
 
-renderizar() {
-    const { fondo, nombrePersonaje, textoDialogo, opcionesContainer, cuadroDialogo } = this.elementosDOM;
-    
-    if (this.escenaActual.hasOwnProperty('imagenFondo')) {
-        this.fondoActual = this.escenaActual.imagenFondo;
-        this.elementosDOM.fondo.style.backgroundImage = `url('${this.fondoActual}')`;
+// El método `renderizar` se simplifica para llamar a la función que muestra opciones.
+    renderizar() {
+        const { fondo, nombrePersonaje, opcionesContainer, cuadroDialogo } = this.elementosDOM;
+        if (this.escenaActual.hasOwnProperty('imagenFondo')) {
+            this.fondoActual = this.escenaActual.imagenFondo;
+            fondo.style.backgroundImage = `url('${this.fondoActual}')`;
+        }
+        this.renderizarPersonajes();
+        nombrePersonaje.textContent = this.escenaActual.personaje || '';
+        opcionesContainer.innerHTML = '';
+        cuadroDialogo.removeEventListener('click', this.manejarAvanceDialogo);
+        cuadroDialogo.classList.remove('decision');
+
+        if (this.escenaActual.tipo === 'dialogo') {
+            this.mostrarTextoAnimado(this.escenaActual.texto);
+            cuadroDialogo.addEventListener('click', this.manejarAvanceDialogo);
+        } else if (this.escenaActual.tipo === 'decision') {
+            cuadroDialogo.classList.add('decision');
+            this.mostrarTextoAnimado(this.escenaActual.texto, () => this.renderizarOpciones());
+        }
     }
-    
-    this.renderizarPersonajes();
-    nombrePersonaje.textContent = this.escenaActual.personaje || '';
-    
-    // Limpieza de estado anterior
-    opcionesContainer.innerHTML = '';
-    cuadroDialogo.removeEventListener('click', this.manejarAvanceDialogo);
-    cuadroDialogo.classList.remove('decision');
 
-    // --- ¡AQUÍ ESTÁ LA CORRECCIÓN COMPLETA! ---
-    // Este bloque gestiona correctamente tanto los diálogos como las decisiones.
-
-    if (this.escenaActual.tipo === 'dialogo') {
-        // Para diálogos, mostramos el texto y AÑADIMOS EL CLIC PARA AVANZAR.
-        this.mostrarTextoAnimado(this.escenaActual.texto);
-        cuadroDialogo.addEventListener('click', this.manejarAvanceDialogo);
-
-    } else if (this.escenaActual.tipo === 'decision') {
-        // Para decisiones, quitamos el clic y preparamos los botones.
-        cuadroDialogo.classList.add('decision');
-
-        // Función para mostrar los botones DESPUÉS de que el texto termine.
-        const mostrarOpciones = () => {
-            this.escenaActual.opciones.forEach(opcion => {
-                if (opcion.condicion && !this.evaluarCondicion(opcion.condicion)) {
-                    return; // No muestra la opción si la condición no se cumple
-                }
-                const boton = document.createElement('button');
-                boton.textContent = opcion.texto;
-                boton.addEventListener('click', () => {
-                    this.procesarEfectos(opcion.efectos); 
-                    this.mostrarEscena(opcion.siguiente);
-                });
-                opcionesContainer.appendChild(boton);
+    renderizarOpciones() {
+        const { opcionesContainer } = this.elementosDOM;
+        opcionesContainer.innerHTML = '';
+        this.escenaActual.opciones.forEach(opcion => {
+            if (opcion.condicion && !this.evaluarCondicion(opcion.condicion)) return;
+            const boton = document.createElement('button');
+            boton.textContent = opcion.texto;
+            boton.addEventListener('click', () => {
+                this.procesarEfectos(opcion.efectos);
+                // Las decisiones usan la transición lenta con fade
+                this.transicionEscena(opcion.siguiente);
             });
-        };
-
-        // Llamamos a la máquina de escribir y le pasamos la función para ejecutar al final.
-        this.mostrarTextoAnimado(this.escenaActual.texto, mostrarOpciones);
+            opcionesContainer.appendChild(boton);
+        });
     }
-}
     
     // --- NUEVO MÉTODO PARA RENDERIZAR PERSONAJES ---
         /**
@@ -603,66 +721,74 @@ renderizar() {
      * 2. Quién está hablando (.hablando) y quién escucha (.escuchando).
      * 3. El cambio dinámico al sprite "_hablando.png" para el hablante.
      */
+    // --- ¡MÉTODO REFACTORIZADO! ---
     renderizarPersonajes() {
-        const hablante = this.escenaActual.personaje;
-        const personajesEnEscena = this.escenaActual.personajes || [];
-        const posicionesEnEscena = new Set(personajesEnEscena.map(p => p.posicion));
+    const hablante = this.escenaActual.personaje;
+    const personajesEnEscena = this.escenaActual.personajes || [];
+    const posicionesEnEscena = new Set(personajesEnEscena.map(p => p.posicion));
 
-        // Ocultar personajes usando la clase .visible
-        for (const pos in this.elementosPersonajes) {
-            if (!posicionesEnEscena.has(pos)) {
-                this.elementosPersonajes[pos].classList.remove('visible');
+    for (const pos in this.elementosPersonajes) {
+        if (!posicionesEnEscena.has(pos)) {
+            this.elementosPersonajes[pos].classList.remove('visible', 'activo', 'inactivo');
+        }
+    }
+
+    personajesEnEscena.forEach(personajeData => {
+        const el = this.elementosPersonajes[personajeData.posicion];
+        if (!el) return;
+
+        let estadoFinal = 'inactivo';
+        if (personajeData.estado) {
+            estadoFinal = personajeData.estado;
+        } else {
+            if (hablante && hablante !== "Narrador" && personajeData.nombre === hablante) {
+                estadoFinal = 'activo';
             }
         }
+        
+        if (estadoFinal === 'activo') {
+            el.classList.add('activo');
+            el.classList.remove('inactivo');
+        } else {
+            el.classList.add('inactivo');
+            el.classList.remove('activo');
+        }
 
-        // 2. Procesar cada personaje que debe estar en pantalla
-        personajesEnEscena.forEach(personajeData => {
-            const el = this.elementosPersonajes[personajeData.posicion];
-            if (!el) return; // Salvaguarda por si la posición es inválida
+        let spriteFinal = personajeData.sprite;
+        
+        // --- ¡LA LÓGICA CLAVE ESTÁ AQUÍ! ---
+        // El cambio a "_hablando" ahora solo ocurre si el interruptor está encendido.
+        if (estadoFinal === 'activo' && this.spriteHablandoAutomatico) {
+            spriteFinal = personajeData.sprite.replace(/_([^_]+)\.(png|webp|jpg)$/, '_hablando.$2');
+        }
+        
+        if (!el.src.endsWith(encodeURI(spriteFinal))) {
+            el.src = spriteFinal;
+        }
+        el.classList.add('visible');
+    });
+}
 
-            let spriteFinal = personajeData.sprite; // Por defecto, usa el sprite base del JSON
-
-            // 3. Determinar si el personaje está hablando o escuchando
-            if (personajeData.nombre === hablante) {
-                // ESTÁ HABLANDO
-                el.classList.add('hablando');
-                el.classList.remove('escuchando');
-
-                // CONVENCIÓN DE NOMBRES: Construir la ruta del sprite parlante
-                // Reemplaza "_estado.png" con "_hablando.png" de forma robusta
-                spriteFinal = personajeData.sprite.replace(/_([^_]+)\.(png|webp|jpg)$/, '_hablando.$2');
-                
-            } else {
-                // ESTÁ ESCUCHANDO
-                el.classList.add('escuchando');
-                el.classList.remove('hablando');
-                // Se asegura de usar el sprite base definido en el JSON
-            }
-            
-            // 4. Actualizar la imagen solo si ha cambiado para optimizar
-            if (!el.src.endsWith(encodeURI(spriteFinal))) {
-                el.src = spriteFinal;
-            }
-            // Mostrar el personaje usando la clase .visible
-            el.classList.add('visible');
-            // 5. Asegurarse de que el personaje sea visible
-            el.style.opacity = '1';
-        });
-    }
+    // ... (El resto de tus métodos: renderizar, manejarAvance, etc., no necesitan cambios
 
      // --- LÓGICA DE AVANCE ACTUALIZADA PARA LA MÁQUINA DE ESCRIBIR ---
     manejarAvanceDialogo() {
-        // Si la animación está en curso, el primer clic la SALTA.
         if (this.animacionTextoEnCurso) {
             clearInterval(this.intervaloTexto);
             this.animacionTextoEnCurso = false;
             this.elementosDOM.textoDialogo.textContent = this.escenaActual.texto;
-            return; // Detiene la ejecución para no pasar de escena
+            const hablante = this.escenaActual.personaje || "Narrador";
+            if (!this.historialDialogo.some(e => e.texto === this.escenaActual.texto)) {
+                 this.historialDialogo.push({ personaje: hablante, texto: this.escenaActual.texto });
+            }
+             if (this.escenaActual.tipo === 'decision') {
+                this.renderizarOpciones();
+             }
+            return;
         }
-        
-        // Si la animación ya terminó, el segundo clic AVANZA de escena.
         if (this.escenaActual.tipo === 'dialogo' && this.escenaActual.siguiente) {
-            this.mostrarEscena(this.escenaActual.siguiente);
+            // Usa el avance rápido sin fade
+            this.avanzarEscena(this.escenaActual.siguiente);
         }
     }
 
@@ -730,25 +856,77 @@ renderizar() {
     }
 
     async mostrarCG(ruta, desbloquear = true) {
-        // Mostrar el CG a pantalla completa
-        this.elementosDOM.cgImagen.src = ruta;
-        this.elementosDOM.pantallaCG.classList.remove('oculta');
+    // 1. Ocultar la interfaz del juego
+    this.elementosDOM.juegoContainer.classList.add('cg-activo');
+    await new Promise(resolve => setTimeout(resolve, 300)); // Espera a que la UI se desvanezca
 
-        // Desbloquear si es necesario
-        if (desbloquear && !this.cgsDesbloqueados.includes(ruta)) {
-            this.cgsDesbloqueados.push(ruta);
-            localStorage.setItem('cgs_desbloqueados_vn', JSON.stringify(this.cgsDesbloqueados));
-            console.log(`CG Desbloqueado: ${ruta}`);
+    // 2. Mostrar el CG a pantalla completa
+    this.elementosDOM.cgImagen.src = ruta;
+    this.elementosDOM.pantallaCG.classList.remove('oculta');
+
+    // Lógica de desbloqueo (sin cambios)
+    if (desbloquear && !this.cgsDesbloqueados.includes(ruta)) {
+        this.cgsDesbloqueados.push(ruta);
+        localStorage.setItem('cgs_desbloqueados_vn', JSON.stringify(this.cgsDesbloqueados));
+        console.log(`CG Desbloqueado: ${ruta}`);
+    }
+
+    // 3. Esperar a que el jugador haga clic para cerrar el CG
+    return new Promise(resolve => {
+        const cerrarHandler = async () => {
+            this.elementosDOM.pantallaCG.classList.add('oculta');
+            this.elementosDOM.pantallaCG.removeEventListener('click', cerrarHandler);
+            
+            // 4. Volver a mostrar la interfaz del juego
+            this.elementosDOM.juegoContainer.classList.remove('cg-activo');
+            await new Promise(r => setTimeout(r, 300)); // Espera a que la UI reaparezca
+            
+            resolve(); // Resuelve la promesa para que la historia continúe
+        };
+        this.elementosDOM.pantallaCG.addEventListener('click', cerrarHandler);
+    });
+}
+async volverAlMenuPrincipal() {
+    // 1. Pedir confirmación al jugador
+    const confirmacion = confirm("¿Estás seguro de que quieres volver al menú principal? Perderás el progreso no guardado.");
+
+    // Si el jugador cancela, no hacemos nada
+    if (!confirmacion) {
+        return;
+    }
+
+    // 2. Iniciar transición a negro
+    this.superposicion.classList.add('activa');
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    // 3. Mientras la pantalla está en negro, reseteamos el estado del juego
+    this.detenerBGM();
+    this.historialDialogo = [];
+    
+    // Ocultamos la interfaz del juego
+    this.elementosDOM.juegoContainer.classList.add('oculto');
+    this.elementosDOM.controlesJuego.classList.add('oculto');
+    
+    // Mostramos el menú principal
+    this.elementosDOM.menuPrincipal.classList.remove('oculto');
+    
+    // 4. Hacemos la transición de entrada para revelar el menú
+    this.superposicion.classList.remove('activa');
+}
+    // Añade este NUEVO método dentro de la clase MotorNovelaVisual
+    inicializarAvisoFullscreen() {
+        const avisoOverlay = document.querySelector('#aviso-fullscreen');
+        const botonCerrar = document.querySelector('#boton-cerrar-aviso');
+
+        // Lógica corregida: Si es la PRIMERA VEZ, mostramos el aviso.
+        if (localStorage.getItem('avisoFullscreenVisto') !== 'true') {
+            avisoOverlay.classList.remove('oculta'); // Lo hacemos visible
         }
 
-        // Esperar a que el jugador haga clic para cerrar
-        return new Promise(resolve => {
-            const cerrarHandler = () => {
-                this.elementosDOM.pantallaCG.classList.add('oculta');
-                this.elementosDOM.pantallaCG.removeEventListener('click', cerrarHandler);
-                resolve();
-            };
-            this.elementosDOM.pantallaCG.addEventListener('click', cerrarHandler);
+        botonCerrar.addEventListener('click', () => {
+            avisoOverlay.classList.add('oculta');
+            // Guardamos que ya se ha visto para futuras visitas.
+            localStorage.setItem('avisoFullscreenVisto', 'true');
         });
     }
 

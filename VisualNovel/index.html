@@ -3,10 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novela Visual Pulida</title>
+    <title>Monika ya no es racista</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="aviso-fullscreen" class="overlay oculta">
+    <div class="menu-aviso">
+        <h2>¡Bienvenido/a!</h2>
+        <p>Para una mejor experiencia, se recomienda jugar en pantalla completa.</p>
+        <p>Presiona <strong>F11</strong> en tu teclado para entrar y salir del modo de pantalla completa.</p>
+        <button id="boton-cerrar-aviso">Entendido</button>
+    </div>
+</div>
+
     <div id="menu-principal">
         <div class="titulo-juego">
             <h1>Monika Ya No Es Racista</h1>
@@ -26,6 +35,10 @@
             <div class="opcion">
                 <label for="volumen-bgm">Música (BGM)</label>
                 <input type="range" id="volumen-bgm" min="0" max="1" step="0.05" value="1">
+            </div>
+            <div class="opcion">
+                <label for="volumen-ambiente">Ambiente</label>
+                <input type="range" id="volumen-ambiente" min="0" max="1" step="0.05" value="1">
             </div>
             <div class="opcion">
                 <label for="volumen-sfx">Efectos (SFX)</label>
@@ -94,9 +107,12 @@
     <button id="boton-guardar">Guardar</button>
     <button id="boton-cargar">Cargar</button>
     <button id="boton-opciones-juego">Opciones</button> 
+    <button id="boton-volver-menu">Menú Principal</button>
     </div>
 
-    <audio id="audio-bgm" loop></audio>
+    <audio id="audio-bgm-1" loop></audio>
+    <audio id="audio-bgm-2" loop></audio>
+    <audio id="audio-ambiente" loop></audio>
     <audio id="audio-sfx"></audio>
 
     <script src="src/motor.js"></script>
@@ -104,34 +120,35 @@
         document.addEventListener('DOMContentLoaded', () => {
             const selectores = {
                 fondo: '#fondo',
-                // Actualizamos para apuntar al nuevo contenedor de personajes
                 contenedorPersonajes: '#contenedor-personajes', 
                 nombrePersonaje: '#nombre-personaje',
                 textoDialogo: '#texto-dialogo',
                 opcionesContainer: '#opciones-container',
                 cuadroDialogo: '#cuadro-dialogo',
-                // Añadimos selectores para los elementos de audio
-                audioBGM: '#audio-bgm',
+                // --- ¡CORRECCIÓN AQUÍ! ---
+                // Añadimos la referencia al div de la superposición para las transiciones y efectos.
+                superposicion: '#superposicion-transicion',
+                // --- Fin de la corrección ---
+                audioBgm1: '#audio-bgm-1',
+                audioBgm2: '#audio-bgm-2',
+                audioAmbiente: '#audio-ambiente',
                 audioSFX: '#audio-sfx',
-                // --- NUEVO: Selectores para el sistema de guardado ---
+                sliderVolumenAmbiente: '#volumen-ambiente',
                 pantallaGuardado: '#pantalla-guardado',
                 slotsContainer: '#slots-guardado',
                 tituloMenuGuardado: '#menu-guardado-titulo',
                 botonCerrarMenu: '#boton-cerrar-menu',
                 botonGuardar: '#boton-guardar',
                 botonCargar: '#boton-cargar',
-                 // --- NUEVO: Selectores para Menús ---
                 menuPrincipal: '#menu-principal',
                 juegoContainer: '#juego-container',
                 controlesJuego: '#controles-juego',
                 pantallaOpciones: '#pantalla-opciones',
-                // --- Selectores para Opciones ---
                 sliderVolumenBGM: '#volumen-bgm',
                 sliderVolumenSFX: '#volumen-sfx',
                 sliderVelocidadTexto: '#velocidad-texto',
                 botonVolverOpciones: '#opciones-boton-volver',
                 botonOpcionesJuego: '#boton-opciones-juego',
-                // --- NUEVO: Selectores para Historial y Galería ---
                 pantallaHistorial: '#pantalla-historial',
                 logDialogo: '#log-dialogo',
                 botonCerrarHistorial: '#boton-cerrar-historial',
@@ -140,11 +157,10 @@
                 gridGaleria: '#grid-galeria',
                 botonCerrarGaleria: '#boton-cerrar-galeria',
                 pantallaCG: '#pantalla-cg',
-                cgImagen: '#cg-imagen'
-                
+                cgImagen: '#cg-imagen',
+                botonVolverMenu: '#boton-volver-menu'
             };
             const juego = new MotorNovelaVisual(selectores);
-            // El motor ahora inicializa los menús en lugar de empezar el juego directamente
             juego.inicializar(); 
         });
     </script>

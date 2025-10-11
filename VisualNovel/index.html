@@ -101,7 +101,37 @@
     <div id="pantalla-cg" class="overlay oculta">
         <img id="cg-imagen" src="" alt="Imagen de Galería">
     </div>
-
+    <div id="pantalla-creditos" class="overlay oculta">
+    <div class="creditos-titulo">
+        Monika Ya No Es Racista
+    </div>
+    <div class="creditos-contenido">
+        <h1>Monika Ya No Es Racista</h1>
+        <br>
+        <h2>Un juego de:</h2>
+        <p>Gio </p>
+        <br>
+        <h2>Guion por:</h2>
+        <p>Gio</p>
+        <br>
+        <h2>Programación por:</h2>
+        <p>Gio</p>
+        <br>
+        <h2>Artistas de Personajes:</h2>
+        <p>Ese wey de dan salvato</p>
+        <br>
+        <h2>Música y SFX por:</h2>
+        <p>nose utilice muchos 👍</p>
+        <br>
+        <h2>Agradecimientos Especiales:</h2>
+        <p>Yo merengues, Trabaje 1 semana en esto🥺</p>
+        <p> Alex, Charlie, Dana, Berny</p>
+        <p>Y a cualquiera que haya visto esto</p>
+        <br>
+        <br>
+        <p>Gracias por jugar!</p>
+    </div>
+</div>
    <div id="controles-juego" class="oculto">
     <button id="boton-historial">Historial</button>
     <button id="boton-guardar">Guardar</button>
@@ -155,15 +185,18 @@
                 botonHistorial: '#boton-historial',
                 pantallaGaleria: '#pantalla-galeria',
                 gridGaleria: '#grid-galeria',
+                pantallaCreditos: '#pantalla-creditos',
                 botonCerrarGaleria: '#boton-cerrar-galeria',
                 pantallaCG: '#pantalla-cg',
                 cgImagen: '#cg-imagen',
                 botonVolverMenu: '#boton-volver-menu'
+                
             };
             const juego = new MotorNovelaVisual(selectores);
             juego.inicializar(); 
         });
     </script>
 
+    
 </body>
 </html>

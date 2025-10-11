@@ -1,5 +1,6 @@
 /* --- MEJORA: Importación de Fuente Profesional --- */
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap');
 
 body {
     margin: 0;
@@ -24,7 +25,6 @@ body {
     height: 100%;
     background-size: cover;
     background-position: center;
-    transition: background-image 0.5s ease-in-out;
 }
 
 /* --- NUEVO SISTEMA DE PERSONAJES --- */
@@ -553,4 +553,90 @@ body {
 
 #boton-cerrar-aviso:hover {
     background-color: #2980b9;
+}
+#pantalla-creditos {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* Nuevo contenedor para el título de los créditos */
+.creditos-titulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Amatic SC', cursive; /* ¡La nueva tipografía! */
+    font-size: 7vw; /* Tamaño grande y responsivo */
+    color: #e673b6; /* Un color rosa para que destaque */
+    opacity: 0; /* Inicia invisible */
+}
+
+/* Nueva animación para el título */
+.creditos-titulo.animar-titulo {
+    animation: fade-in-out 6s ease-in-out forwards;
+}
+
+@keyframes fade-in-out {
+    0% { opacity: 0; }
+    25%, 75% { opacity: 1; } /* Aparece y se mantiene visible */
+    100% { opacity: 0; } /* Se desvanece */
+}
+
+.creditos-contenido {
+    position: absolute;
+    width: 100%;
+    top: 100%;
+    opacity: 0; /* Inicia invisible hasta que le toque aparecer */
+}
+
+/* Animación de créditos con retraso */
+.creditos-contenido.animar-creditos {
+    animation: scroll-creditos-delayed 24s linear forwards 6s; /* Inicia después de 6 segundos */
+}
+
+@keyframes scroll-creditos-delayed {
+    from {
+        top: 100%;
+        opacity: 1;
+    }
+    to {
+        top: -100%;
+        opacity: 1;
+    }
+}
+#pantalla-precarga {
+    background-color: #1a1a1a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Asegura que esté por encima de todo */
+}
+
+#precarga-info {
+    text-align: center;
+}
+
+#precarga-texto {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+#precarga-barra-contenedor {
+    width: 300px;
+    height: 20px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#precarga-barra {
+    width: 0%;
+    height: 100%;
+    background-color: #e673b6;
+    transition: width 0.2s ease-out;
 }

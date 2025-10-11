@@ -1076,4 +1076,5 @@ async precargarRecursos() {
     await Promise.all(promesasDeCarga);
     console.log("Todos los recursos han sido precargados.");
 }
+    
 }

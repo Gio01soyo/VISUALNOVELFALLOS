@@ -28,7 +28,14 @@
             <button data-accion="salir">Salir</button>
         </nav>
     </div>
-
+    <div id="pantalla-precarga" class="overlay oculta">
+    <div id="precarga-info">
+        <p id="precarga-texto">Cargando recursos...</p>
+        <div id="precarga-barra-contenedor">
+            <div id="precarga-barra"></div>
+        </div>
+    </div>
+    </div>
     <div id="pantalla-opciones" class="overlay oculta">
         <div class="menu-opciones">
             <h2>Opciones</h2>
@@ -188,6 +195,7 @@
                 pantallaCreditos: '#pantalla-creditos',
                 botonCerrarGaleria: '#boton-cerrar-galeria',
                 pantallaCG: '#pantalla-cg',
+                pantallaPrecarga: '#pantalla-precarga',
                 cgImagen: '#cg-imagen',
                 botonVolverMenu: '#boton-volver-menu'
                 
@@ -197,6 +205,5 @@
         });
     </script>
 
-    
 </body>
 </html>

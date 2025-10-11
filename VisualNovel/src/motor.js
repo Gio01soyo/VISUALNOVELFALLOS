@@ -26,8 +26,9 @@ class MotorNovelaVisual {
         this.variables = {};
         this.historialDialogo = [];
         this.listaMaestraCGs = [
-            "assets/cg/Monikas.png",
+            "assets/cg/neutral_ending.png",
             "assets/cg/bad_ending2.png",
+            "assets/cg/Monika_Africa.jpg"
         ];
         this.cgsDesbloqueados = JSON.parse(localStorage.getItem('cgs_desbloqueados_vn')) || [];
         this.canalesBGM = [this.elementosDOM.audioBgm1, this.elementosDOM.audioBgm2];
@@ -280,6 +281,10 @@ async avanzarEscena(id) {
         await this.procesarEfecto(escena);
         return;
     }
+    if (escena.tipo === 'creditos') {
+        await this.mostrarCreditos(escena);
+        return; // Detiene la ejecución para que no intente renderizar como diálogo
+    }
     this.renderizar();
 }
     async mostrarImagen(ruta) {
@@ -308,33 +313,30 @@ async avanzarEscena(id) {
      */
      // --- CORRECCIÓN: Lógica de INICIAR JUEGO ---
    async iniciarJuego(urlGuion) {
-        this.archivoGuionActual = urlGuion;
-        try {
-            const respuesta = await fetch(urlGuion);
-            if (!respuesta.ok) throw new Error(`Error al cargar el guion: ${respuesta.statusText}`);
-            this.guion = await respuesta.json();
+    this.archivoGuionActual = urlGuion;
+    try {
+        const respuesta = await fetch(urlGuion);
+        if (!respuesta.ok) throw new Error(`Error al cargar el guion: ${urlGuion}`);
+        this.guion = await respuesta.json();
+        
+        if (this.guion && this.guion.length > 0) {
+            // --- ¡NUEVO! ---
+            // La pantalla ya está en negro. Aprovechamos para precargar todo.
+            // Puedes añadir un texto "Cargando..." aquí si quieres.
+            await this.precargarRecursos();
             
-            if (this.guion && this.guion.length > 0) {
-                // --- ¡LA CORRECCIÓN ESTÁ AQUÍ! ---
-                // Movemos la transición de entrada para que se ejecute ANTES de procesar la primera escena.
-                // Esto revela el contenedor del juego y permite la interacción con la primera escena.
-                this.superposicion.classList.remove('activa');
-                
-                // Esperamos un instante para que la animación de fade-in comience suavemente.
-                await new Promise(resolve => setTimeout(resolve, 50)); 
-
-                // Ahora procesamos la primera escena, que ya será visible para el jugador.
-                await this.avanzarEscena(this.guion[0].id);
-
-            } else {
-                console.error("El guion está vacío.");
-                this.superposicion.classList.remove('activa'); // Asegurarnos de quitar el overlay en caso de error.
-            }
-        } catch (error) {
-            console.error("No se pudo iniciar el juego:", error);
-            this.superposicion.classList.remove('activa'); // Asegurarnos de quitar el overlay en caso de error.
+            // Una vez precargado, avanzamos a la primera escena.
+            await this.avanzarEscena(this.guion[0].id);
+        } else {
+            console.error("El guion está vacío.");
         }
+    } catch (error) {
+        console.error("No se pudo iniciar el juego:", error);
+    } finally {
+        // Quitar la pantalla negra para revelar el juego ya cargado.
+        this.superposicion.classList.remove('activa');
     }
+}
 
     // --- NUEVO: Lógica del Menú de Guardado/Carga ---
     abrirMenu(modo) {
@@ -722,57 +724,77 @@ async avanzarEscena(id) {
      * 3. El cambio dinámico al sprite "_hablando.png" para el hablante.
      */
     // --- ¡MÉTODO REFACTORIZADO! ---
-    renderizarPersonajes() {
-    const hablante = this.escenaActual.personaje;
-    const personajesEnEscena = this.escenaActual.personajes || [];
-    const posicionesEnEscena = new Set(personajesEnEscena.map(p => p.posicion));
+   renderizarPersonajes() {
+        // --- INICIO DE LA NUEVA LÓGICA ---
+        // Comprueba si la escena actual pide una transición instantánea.
+        const transicionRapida = this.escenaActual.transicionPersonajes === false;
 
-    for (const pos in this.elementosPersonajes) {
-        if (!posicionesEnEscena.has(pos)) {
-            this.elementosPersonajes[pos].classList.remove('visible', 'activo', 'inactivo');
+        if (transicionRapida) {
+            // Desactiva temporalmente la animación en TODOS los personajes.
+            Object.values(this.elementosPersonajes).forEach(el => {
+                el.style.transition = 'none';
+            });
         }
-    }
+        // --- FIN DE LA NUEVA LÓGICA ---
 
-    personajesEnEscena.forEach(personajeData => {
-        const el = this.elementosPersonajes[personajeData.posicion];
-        if (!el) return;
+        const hablante = this.escenaActual.personaje;
+        const personajesEnEscena = this.escenaActual.personajes || [];
+        const posicionesEnEscena = new Set(personajesEnEscena.map(p => p.posicion));
 
-        let estadoFinal = 'inactivo';
-        if (personajeData.estado) {
-            estadoFinal = personajeData.estado;
-        } else {
-            if (hablante && hablante !== "Narrador" && personajeData.nombre === hablante) {
-                estadoFinal = 'activo';
+        for (const pos in this.elementosPersonajes) {
+            if (!posicionesEnEscena.has(pos)) {
+                this.elementosPersonajes[pos].classList.remove('visible', 'activo', 'inactivo');
             }
         }
-        
-        if (estadoFinal === 'activo') {
-            el.classList.add('activo');
-            el.classList.remove('inactivo');
-        } else {
-            el.classList.add('inactivo');
-            el.classList.remove('activo');
-        }
 
-        let spriteFinal = personajeData.sprite;
-        
-        // --- ¡LA LÓGICA CLAVE ESTÁ AQUÍ! ---
-        // El cambio a "_hablando" ahora solo ocurre si el interruptor está encendido.
-        if (estadoFinal === 'activo' && this.spriteHablandoAutomatico) {
-            spriteFinal = personajeData.sprite.replace(/_([^_]+)\.(png|webp|jpg)$/, '_hablando.$2');
-        }
-        
-        if (!el.src.endsWith(encodeURI(spriteFinal))) {
-            el.src = spriteFinal;
-        }
-        el.classList.add('visible');
-    });
-}
+        personajesEnEscena.forEach(personajeData => {
+            const el = this.elementosPersonajes[personajeData.posicion];
+            if (!el) return;
 
-    // ... (El resto de tus métodos: renderizar, manejarAvance, etc., no necesitan cambios
+            let estadoFinal = 'inactivo';
+            if (personajeData.estado) {
+                estadoFinal = personajeData.estado;
+            } else {
+                if (hablante && hablante !== "Narrador" && personajeData.nombre === hablante) {
+                    estadoFinal = 'activo';
+                }
+            }
+            
+            if (estadoFinal === 'activo') {
+                el.classList.add('activo');
+                el.classList.remove('inactivo');
+            } else {
+                el.classList.add('inactivo');
+                el.classList.remove('activo');
+            }
+
+            let spriteFinal = personajeData.sprite;
+            
+            if (estadoFinal === 'activo' && this.spriteHablandoAutomatico) {
+                spriteFinal = personajeData.sprite.replace(/_([^_]+)\.(png|webp|jpg)$/, '_hablando.$2');
+            }
+            
+            if (!el.src.endsWith(encodeURI(spriteFinal))) {
+                el.src = spriteFinal;
+            }
+            el.classList.add('visible');
+        });
+
+        // --- INICIO DE LA LÓGICA DE RESTAURACIÓN ---
+        if (transicionRapida) {
+            // Usamos un pequeño retraso para que el navegador procese el cambio de visibilidad
+            // y LUEGO restauramos la animación para la siguiente escena.
+            setTimeout(() => {
+                Object.values(this.elementosPersonajes).forEach(el => {
+                    el.style.transition = ''; // Vuelve a usar el estilo de la hoja CSS.
+                });
+            }, 50); // Un retraso muy corto es suficiente.
+        }
+        // --- FIN DE LA LÓGICA DE RESTAURACIÓN ---
+    }
 
      // --- LÓGICA DE AVANCE ACTUALIZADA PARA LA MÁQUINA DE ESCRIBIR ---
-    manejarAvanceDialogo() {
+     manejarAvanceDialogo() {
         if (this.animacionTextoEnCurso) {
             clearInterval(this.intervaloTexto);
             this.animacionTextoEnCurso = false;
@@ -786,12 +808,22 @@ async avanzarEscena(id) {
              }
             return;
         }
+
         if (this.escenaActual.tipo === 'dialogo' && this.escenaActual.siguiente) {
-            // Usa el avance rápido sin fade
-            this.avanzarEscena(this.escenaActual.siguiente);
+            const siguienteId = this.escenaActual.siguiente;
+            const siguienteEscena = this.guion.find(escena => escena.id === siguienteId);
+
+            // ¡AQUÍ ESTÁ LA MAGIA!
+            // Comprueba si la siguiente escena existe, si tiene un fondo, y si ese fondo es DIFERENTE al actual.
+            if (siguienteEscena && siguienteEscena.imagenFondo && siguienteEscena.imagenFondo !== this.fondoActual) {
+                // Si el fondo va a cambiar, usa la transición LENTA y suave.
+                this.transicionEscena(siguienteId);
+            } else {
+                // Si el fondo es el mismo, usa el avance RÁPIDO sin fundido.
+                this.avanzarEscena(siguienteId);
+            }
         }
     }
-
  // --- NUEVO: MÉTODO PARA EFECTO MÁQUINA DE ESCRIBIR ---
         mostrarTextoAnimado(texto, alTerminar) { // Añadimos el parámetro "alTerminar"
     if (this.intervaloTexto) clearInterval(this.intervaloTexto);
@@ -886,13 +918,13 @@ async avanzarEscena(id) {
         this.elementosDOM.pantallaCG.addEventListener('click', cerrarHandler);
     });
 }
-async volverAlMenuPrincipal() {
-    // 1. Pedir confirmación al jugador
-    const confirmacion = confirm("¿Estás seguro de que quieres volver al menú principal? Perderás el progreso no guardado.");
-
-    // Si el jugador cancela, no hacemos nada
-    if (!confirmacion) {
-        return;
+async volverAlMenuPrincipal(confirmar = true) {
+    // 1. Pedir confirmación al jugador, solo si se requiere
+    if (confirmar) {
+        const confirmacion = confirm("¿Estás seguro de que quieres volver al menú principal? Perderás el progreso no guardado.");
+        if (!confirmacion) {
+            return;
+        }
     }
 
     // 2. Iniciar transición a negro
@@ -929,5 +961,119 @@ async volverAlMenuPrincipal() {
             localStorage.setItem('avisoFullscreenVisto', 'true');
         });
     }
+    // --- NUEVO: Procesador de Efectos de Variables ---
+   procesarEfectos(efectos) {
+        if (!efectos) return; // Si no hay efectos, no hacer nada
 
+        efectos.forEach(efecto => {
+            const { variable, operacion, valor } = efecto;
+            
+            // Inicializar la variable si no existe
+            if (this.variables[variable] === undefined) {
+                if (typeof valor === 'number') {
+                    this.variables[variable] = 0;
+                } else {
+                    this.variables[variable] = null;
+                }
+            }
+
+            switch (operacion) {
+                case 'sumar':
+                    this.variables[variable] += valor;
+                    break;
+                case 'restar':
+                    this.variables[variable] -= valor;
+                    break;
+                case 'asignar':
+                    this.variables[variable] = valor;
+                    break;
+                default:
+                    console.warn(`Operación desconocida: ${operacion}`);
+            }
+        });
+        console.log("Variables actualizadas:", this.variables); // Para depuración
+    }
+   async mostrarCreditos(escena) {
+    // 1. Oculta la interfaz del juego
+    this.elementosDOM.juegoContainer.classList.add('oculto');
+    this.elementosDOM.controlesJuego.classList.add('oculto');
+
+    // 2. Detiene la música de fondo
+    this.detenerBGM();
+
+    // 3. Muestra la pantalla de créditos (que por ahora solo es un fondo negro)
+    this.elementosDOM.pantallaCreditos.classList.remove('oculta');
+
+    // Seleccionamos los elementos que vamos a animar
+    const titulo = this.elementosDOM.pantallaCreditos.querySelector('.creditos-titulo');
+    const contenido = this.elementosDOM.pantallaCreditos.querySelector('.creditos-contenido');
+
+    // 4. Secuencia de animación
+    setTimeout(() => {
+        // Después de 3 segundos de pantalla negra...
+        if (escena.sfx) {
+            this.reproducirSFX(escena.sfx); // Inicia la música de los créditos
+        }
+        titulo.classList.add('animar-titulo'); // Comienza la animación del título
+        contenido.classList.add('animar-creditos'); // Comienza la animación (retrasada) de los créditos
+    }, 3000); // 3 segundos de espera
+
+    // 5. El tiempo total para volver al menú será la espera inicial + la duración de los créditos
+    const tiempoTotal = 3000 + 24000;
+    setTimeout(() => {
+        this.elementosDOM.pantallaCreditos.classList.add('oculta');
+
+        // Limpiamos las clases de animación para la próxima vez
+        titulo.classList.remove('animar-titulo');
+        contenido.classList.remove('animar-creditos');
+        
+        this.volverAlMenuPrincipal(false); // Vuelve al menú
+    }, tiempoTotal);
+}
+async precargarRecursos() {
+    console.log("Iniciando precarga de recursos...");
+    const rutasRecursos = new Set(); // Usamos un Set para evitar duplicados
+
+    // 1. Recolectar todas las rutas de los recursos del guion
+    this.guion.forEach(escena => {
+        if (escena.imagenFondo) rutasRecursos.add(escena.imagenFondo);
+        if (escena.imagen) rutasRecursos.add(escena.imagen); // Para CGs e imágenes
+        if (escena.bgm) rutasRecursos.add(escena.bgm);
+        if (escena.ambiente) rutasRecursos.add(escena.ambiente);
+        if (escena.sfx) rutasRecursos.add(escena.sfx);
+        if (escena.personajes) {
+            escena.personajes.forEach(p => {
+                rutasRecursos.add(p.sprite);
+                // Añadimos también la versión "_hablando" para precargarla
+                const spriteHablando = p.sprite.replace(/_([^_]+)\.(png|webp|jpg)$/, '_hablando.$2');
+                if (spriteHablando !== p.sprite) {
+                    rutasRecursos.add(spriteHablando);
+                }
+            });
+        }
+    });
+
+    // 2. Crear promesas de carga para cada recurso
+    const promesasDeCarga = Array.from(rutasRecursos).map(ruta => {
+        return new Promise((resolve, reject) => {
+            if (ruta.match(/\.(png|webp|jpg|jpeg|gif)$/)) {
+                const img = new Image();
+                img.onload = () => resolve();
+                img.onerror = () => reject(`Error cargando imagen: ${ruta}`);
+                img.src = ruta;
+            } else if (ruta.match(/\.(mp3|wav|ogg|mpeg)$/)) {
+                const audio = new Audio();
+                audio.oncanplaythrough = () => resolve();
+                audio.onerror = () => reject(`Error cargando audio: ${ruta}`);
+                audio.src = ruta;
+            } else {
+                resolve(); // Ignorar tipos de archivo desconocidos
+            }
+        });
+    });
+
+    // 3. Esperar a que todos los recursos se descarguen
+    await Promise.all(promesasDeCarga);
+    console.log("Todos los recursos han sido precargados.");
+}
 }
